@@ -5,16 +5,17 @@ on:
   push:
     branches:
       - main
+
 name: 🚀 Deploy website on push
+
 jobs:
   web-deploy:
     name: 🎉 Deploy
     runs-on: ubuntu-24.04
+    env:
+      TZ: Europe/Berlin
+
     steps:
-    - name: ⏰ Set timezone
-      uses: szenius/set-timezone@v2.0
-      with:
-        timezoneLinux: "Europe/Berlin"
     - name: 🚚 Get latest code
       uses: actions/checkout@v6
 
@@ -22,12 +23,12 @@ jobs:
       uses: actions/setup-node@v6
       with:
         node-version: '24.12'
-      
+
     - name: 🔨 Build Project
       run: |
         yarn install --frozen-lockfile
         yarn run build
-    
+
     - name: 📂 Sync files
       uses: SamKirkland/FTP-Deploy-Action@v4.4.0
       with:
